@@ -3,7 +3,8 @@
 > **Archived 2026-11-18.** Not needed on networks whose DHCP already hands
 > out the right DNS servers; set DNS once in System Settings → Network for the
 > rare network that doesn't. To remove the app and its root helper daemon:
-> `curl -fsSLO https://raw.githubusercontent.com/baldwinsung/homebrew-tap/main/uninstall-menubar-apps.sh && bash uninstall-menubar-apps.sh dns`
+> `osascript -e 'quit app "SimpleDNSMenuBar"'; rm -rf /Applications/SimpleDNSMenuBar.app; defaults delete com.baldwinsung.SimpleDNSMenuBar`
+> and `sudo launchctl bootout system/com.baldwinsung.simpledns; sudo rm -f /Library/LaunchDaemons/com.baldwinsung.simpledns.plist /Library/PrivilegedHelperTools/com.baldwinsung.simpledns`
 > (then `networksetup -setdnsservers Wi-Fi Empty` to go back to DHCP DNS).
 
 A macOS menu bar app that automatically switches DNS servers based on your Wi-Fi network.
